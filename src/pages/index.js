@@ -21,44 +21,14 @@ function useInput() {
 }
 
 const IndexPage = () => {
-  const [name, nameInput] = useInput()
-
-  const handleSubmit = event => {
-    console.log("submit")
-    event.preventDefault()
-
-    const formData = {}
-    formData.name = name
-    formData.message = "test messages"
-    formData.email = "foo@blah.com"
-    formData.color = "green"
-
-    fetch(URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(formData),
-    })
-  }
-
   return (
     <Layout>
       <SEO title="Home" />
       <NavBar />
       <div style={{ maxWidth: `300px`, marginBottom: `1.45rem` }}>
-        <Image />
-
-        <h3>Name</h3>
-        <form onSubmit={handleSubmit}>
-          <div>{nameInput}</div>
-
-          <input type="submit" value="Submit" />
-        </form>
       </div>
 
-      <Link to="/page-2/">Go to page 2</Link>
+
     </Layout>
   )
 }
